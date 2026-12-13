@@ -13,21 +13,26 @@
         <p>
             <label for="id">Id</label>
             <input type="text" id="id" th:field="*{id}">
+            <span style="color: red" th:errors="*{id}"></span>
+
         </p>
 
         <p>
             <label for="name">Name</label>
             <input type="text" id="name" th:field="*{name}">
+            <span style="color: red" th:errors="*{name}"></span>
         </p>
 
         <p>
             <label for="quantity">Quantity</label>
             <input type="text" id="quantity" th:field="*{quantity}">
+            <span style="color: red" th:errors="*{quantity}"></span>
         </p>
 
         <p>
             <label for="price">Price</label>
             <input type="text" id="price" th:field="*{price}">
+            <span style="color: red" th:errors="*{price}"></span>
         </p>
 
         <p>

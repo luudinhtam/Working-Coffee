@@ -1,24 +1,37 @@
 package com.luudinhtam.coffee.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "Product")
 public class Product {
 
     @Id
-    @Column(name = "Id", columnDefinition = "CHAR(10)")
+    @Column(name = "Id", columnDefinition = "CHAR(4)")
+    @NotBlank(message = "Id is required - Please enter Id")
+    @Size(min = 4, max = 4, message = "Id length must be 4 characters")
     private String id;
 
     @Column(name = "Name", columnDefinition = "NVARCHAR(50)", nullable = false) // For Database generate table/column
-    @NotBlank
+    @NotBlank(message = "Name is required - Please enter name")
+    @Size(min = 5, max = 50, message = "Name length must be between 5 and 50 characters")
+    @Pattern(
+            regexp = "^(\\p{Lu}\\p{Ll}+)(\\s\\p{Lu}\\p{Ll}+)*$",
+            message = "Invalid name"
+    )
     private String name;
 
     @Column(name = "Quantity", nullable = false)
+    @NotNull(message = "Quantity is required")
+    @Min(value = 5, message = "Quantity must be between 5 and 100")
+    @Max(value = 100, message = "Quantity must be between 5 and 100")
     private int quantity;
 
     @Column(name = "Price", nullable = false)
+    @NotNull(message = "Price is required")
+    @Min(value = 10_000, message = "Price must be between 10K and 100K")
+    @Max(value = 100_000, message = "Price must be between 10K and 100K")
     private double price;
 
     // Mapping relationship between Category -< Product

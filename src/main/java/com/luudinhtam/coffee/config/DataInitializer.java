@@ -27,20 +27,20 @@ public class DataInitializer implements CommandLineRunner {
         // Create table 1 first, N later
 
         // Category data
-        Category category1 = new Category("Bubble tea", "Good");
+        Category category1 = new Category("Bubble Tea", "Good");
         Category category2 = new Category("Coffee", "Very good");
         Category category3 = new Category("Beer", "Not bad");
         Category category4 = new Category("Candy", "Sweet");
 
         // Product data
-        Product product1 = new Product("TS01", "Tra sua lai", 79, 39_000);
-        Product product2 = new Product("TS02", "Hong tra sua", 79, 68_000);
+        Product product1 = new Product("TS01", "Tra Sua Lai", 79, 39_000);
+        Product product2 = new Product("TS02", "Hong Tra Sua", 79, 68_000);
         category1.addProduct(product1);
         category1.addProduct(product2);
 
-        Product product3 = new Product("CF01", "Ca phe den", 35, 36_000);
-        Product product4 = new Product("CF02", "Ca phe sua", 35, 50_000);
-        Product product5 = new Product("CF03", "Ca phe muoi", 67, 89_000);
+        Product product3 = new Product("CF01", "Ca Phe Den", 35, 36_000);
+        Product product4 = new Product("CF02", "Ca Phe Sua", 35, 50_000);
+        Product product5 = new Product("CF03", "Ca Phe Muoi", 67, 89_000);
         category2.addProduct(product3);
         category2.addProduct(product4);
         category2.addProduct(product5);

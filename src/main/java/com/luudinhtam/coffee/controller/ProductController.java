@@ -4,9 +4,11 @@ import com.luudinhtam.coffee.entity.Category;
 import com.luudinhtam.coffee.entity.Product;
 import com.luudinhtam.coffee.service.CategoryService;
 import com.luudinhtam.coffee.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -57,9 +59,18 @@ public class ProductController {
     }
 
     @PostMapping("/save")
-    public String saveProduct(@ModelAttribute("product") Product product) {
+    // Bean Validation can only be used when I use Binding Object
+    // Block in both head and tail of process that binding data from form to object
+    // @Valid to activate validation, if invalid, result will be written to bindingResult (Automatically added into model)
+    public String saveProduct(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model) {
+
+        List<Category> categories = categoryService.getAllCategories();
 
         // TODO: Validate data
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("categories", categories);
+            return "product-form";
+        }
 
         productService.saveProduct(product);
 
