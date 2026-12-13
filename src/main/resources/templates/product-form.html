@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Form</title>
+</head>
+<body>
+    <p>
+        <a th:href="@{/products}">Back to products list</a>
+    </p>
+    <h1>Product Form</h1>
+    <form method="post" th:action="@{/products/save}" th:object="${product}">
+        <p>
+            <label for="id">Id</label>
+            <input type="text" id="id" th:field="*{id}">
+        </p>
+
+        <p>
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}">
+        </p>
+
+        <p>
+            <label for="quantity">Quantity</label>
+            <input type="text" id="quantity" th:field="*{quantity}">
+        </p>
+
+        <p>
+            <label for="price">Price</label>
+            <input type="text" id="price" th:field="*{price}">
+        </p>
+
+        <p>
+            <label for="category">Category</label>
+            <select id="category" th:field="*{category}">
+                <option th:each="category : ${categories}"
+                        th:text="${category.name}"
+                        th:value="${category.id}"
+                        th:selected="${product.category != null and category.id == product.category.id}">
+                </option>
+            </select>
+        </p>
+
+        <p>
+            <button type="submit">Save</button>
+        </p>
+
+    </form>
+
+</body>
+</html>
