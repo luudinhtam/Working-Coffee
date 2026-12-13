@@ -8,13 +8,15 @@
     <p>
         <a th:href="@{/products}">Back to products list</a>
     </p>
-    <h1>Product Form</h1>
+
+    <h1 th:if="${formMode == 'edit'}">Edit a product</h1>
+    <h1 th:if="${formMode == 'new'}">Create a new product</h1>
+
     <form method="post" th:action="@{/products/save}" th:object="${product}">
         <p>
             <label for="id">Id</label>
-            <input type="text" id="id" th:field="*{id}">
+            <input type="text" id="id" th:field="*{id}" th:readonly="${formMode == 'edit'}">
             <span style="color: red" th:errors="*{id}"></span>
-
         </p>
 
         <p>
@@ -44,6 +46,10 @@
                         th:selected="${product.category != null and category.id == product.category.id}">
                 </option>
             </select>
+        </p>
+
+        <p>
+            <input type="hidden" name="mode" th:value="${formMode}">
         </p>
 
         <p>

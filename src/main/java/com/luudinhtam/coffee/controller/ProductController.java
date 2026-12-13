@@ -40,6 +40,8 @@ public class ProductController {
 
         model.addAttribute("product", product);
         model.addAttribute("categories", categories);
+        // A flag to differentiate between Edit and New status
+        model.addAttribute("formMode", "edit");
 
         return "product-form";
     }
@@ -54,6 +56,8 @@ public class ProductController {
 
         model.addAttribute("product", product);
         model.addAttribute("categories", categories);
+        // A flag to differentiate between Edit and New status
+        model.addAttribute("formMode", "new");
 
         return "product-form";
     }
@@ -62,13 +66,15 @@ public class ProductController {
     // Bean Validation can only be used when I use Binding Object
     // Block in both head and tail of process that binding data from form to object
     // @Valid to activate validation, if invalid, result will be written to bindingResult (Automatically added into model)
-    public String saveProduct(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model) {
+    public String saveProduct(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model, @RequestParam("mode") String formMode) {
 
         List<Category> categories = categoryService.getAllCategories();
 
         // TODO: Validate data
         if (bindingResult.hasErrors()) {
             model.addAttribute("categories", categories);
+            model.addAttribute("formMode", formMode);
+
             return "product-form";
         }
 
