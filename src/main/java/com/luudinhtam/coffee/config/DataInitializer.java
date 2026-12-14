@@ -3,8 +3,10 @@ package com.luudinhtam.coffee.config;
 // Automatically run ONCE when Tomcat runs, IoC Container runs
 // Use for create Table, create exist data in Table
 
+import com.luudinhtam.coffee.entity.Account;
 import com.luudinhtam.coffee.entity.Category;
 import com.luudinhtam.coffee.entity.Product;
+import com.luudinhtam.coffee.service.AccountService;
 import com.luudinhtam.coffee.service.CategoryService;
 import com.luudinhtam.coffee.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,8 +23,16 @@ public class DataInitializer implements CommandLineRunner {
     @Autowired
     private ProductService productService;
 
+    @Autowired
+    private AccountService accountService;
+
     @Override
     public void run(String... args) throws Exception {
+
+        accountService.save(new Account("ad@a.com", "ad", 1));
+        accountService.save(new Account("st@a.com", "st", 2));
+        accountService.save(new Account("mb@a.com", "mb", 3));
+
         // Create Object, use Service
         // Create table 1 first, N later
 
