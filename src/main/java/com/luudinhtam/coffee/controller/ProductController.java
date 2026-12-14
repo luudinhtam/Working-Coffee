@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -51,11 +52,18 @@ public class ProductController {
     }
 
     @GetMapping("/edit/{id}")
-    public String showEditForm(HttpSession session, Model model, @PathVariable("id") String id) {
+    public String showEditForm(RedirectAttributes redirectAttributes, HttpSession session, Model model, @PathVariable("id") String id) {
+
+        // TODO: Code is still BAD SMELLS (Robert C. Martin -> SOLID, CLEAN CODE)
+        // TODO: Refactor, decompose function, optimize code
 
         Account account = (Account) session.getAttribute("account");
         if(account == null){
             return "redirect:/login";
+        }
+        if (account.getRole() != 1) {
+            redirectAttributes.addFlashAttribute("message", "You are not allowed to edit!");
+            return "redirect:/products";
         }
 
         Product product = productService.getProductById(id);
@@ -70,11 +78,16 @@ public class ProductController {
     }
 
     @GetMapping("/new")
-    public String showCreateForm(HttpSession session, Model model) {
+    public String showCreateForm(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
 
         Account account = (Account) session.getAttribute("account");
         if(account == null){
             return "redirect:/login";
+        }
+        // TODO: use ENUM
+        if (account.getRole() != 1) { // Only admin can create a new product
+            redirectAttributes.addFlashAttribute("message", "You are not allowed to create!");
+            return "redirect:/products";
         }
 
         Product product = new Product();
@@ -94,11 +107,15 @@ public class ProductController {
     // Bean Validation can only be used when I use Binding Object
     // Block in both head and tail of process that binding data from form to object
     // @Valid to activate validation, if invalid, result will be written to bindingResult (Automatically added into model)
-    public String saveProduct(HttpSession session, @Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model, @RequestParam("mode") String formMode) {
+    public String saveProduct(RedirectAttributes redirectAttributes, HttpSession session, @Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model, @RequestParam("mode") String formMode) {
 
         Account account = (Account) session.getAttribute("account");
         if(account == null){
             return "redirect:/login";
+        }
+        if (account.getRole() != 1) {
+            redirectAttributes.addFlashAttribute("message", "You are not allowed to save!");
+            return "redirect:/products";
         }
 
         List<Category> categories = categoryService.getAllCategories();
@@ -130,11 +147,15 @@ public class ProductController {
     }
 
     @GetMapping("/delete/{id}")
-    public String deleteProduct(HttpSession session, @PathVariable("id") String id) {
+    public String deleteProduct(RedirectAttributes redirectAttributes, HttpSession session, @PathVariable("id") String id) {
 
         Account account = (Account) session.getAttribute("account");
         if(account == null){
             return "redirect:/login";
+        }
+        if (account.getRole() != 1) {
+            redirectAttributes.addFlashAttribute("message", "You are not allowed to delete!");
+            return "redirect:/products";
         }
 
         productService.deleteProductById(id);
