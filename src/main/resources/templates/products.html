@@ -5,7 +5,13 @@
     <title>List of products</title>
 </head>
 <body>
-    <h1>List of products</h1>
+    <h1 style="font-style: italic" th:text="'Welcome ' + ${session.account.getEmail()}"></h1>
+
+    <p>
+        <a th:href="@{/logout}">Logout</a>
+    </p>
+
+    <h2>List of products</h2>
 
     <p>
         <form th:action="@{/products}" method="get">
