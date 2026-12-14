@@ -17,6 +17,7 @@
             <label for="id">Id</label>
             <input type="text" id="id" th:field="*{id}" th:readonly="${formMode == 'edit'}">
             <span style="color: red" th:errors="*{id}"></span>
+            <span style="color: red" th:if="${duplicated}" th:text="${duplicated}"></span>
         </p>
 
         <p>

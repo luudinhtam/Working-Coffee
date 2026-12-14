@@ -40,9 +40,12 @@ public class ProductService {
         productRepo.deleteById(id);
     }
 
-    // Edit a product
+    // Get a product by Id
     public Product getProductById(String id) {
         return productRepo.findById(id).get();
     }
 
+    public boolean existsProduct(String id) {
+        return productRepo.existsById(id);
+    }
 }

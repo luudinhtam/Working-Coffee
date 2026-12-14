@@ -70,7 +70,6 @@ public class ProductController {
 
         List<Category> categories = categoryService.getAllCategories();
 
-        // TODO: Validate data
         if (bindingResult.hasErrors()) {
             model.addAttribute("categories", categories);
             model.addAttribute("formMode", formMode);
@@ -78,6 +77,20 @@ public class ProductController {
             return "product-form";
         }
 
+        // TODO: Validate Id
+        String id = product.getId();
+
+        if (("new").equals(formMode)) {
+            if (productService.existsProduct(id)) {
+                // Duplicate Id
+                model.addAttribute("categories", categories);
+                model.addAttribute("formMode", formMode);
+                model.addAttribute("duplicated", "Duplicated Id! Please try another one!");
+                return "product-form";
+            }
+        }
+
+        // Not duplicated Id and mode is Edit
         productService.saveProduct(product);
 
         return "redirect:/products";
