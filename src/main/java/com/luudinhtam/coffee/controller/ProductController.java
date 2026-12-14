@@ -1,9 +1,11 @@
 package com.luudinhtam.coffee.controller;
 
+import com.luudinhtam.coffee.entity.Account;
 import com.luudinhtam.coffee.entity.Category;
 import com.luudinhtam.coffee.entity.Product;
 import com.luudinhtam.coffee.service.CategoryService;
 import com.luudinhtam.coffee.service.ProductService;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -24,7 +26,13 @@ public class ProductController {
     private CategoryService categoryService;
 
     @GetMapping("")
-    public String showList(@RequestParam(value = "keyword", required = false, defaultValue = "") String keyword, Model model) {
+    public String showList(@RequestParam(value = "keyword", required = false, defaultValue = "") String keyword, Model model, HttpSession session) {
+
+        //
+        Account account = (Account) session.getAttribute("account");
+        if(account == null){
+            return "redirect:/login"; // Change url to /login
+        }
 
         List<Product> products;
 
@@ -43,7 +51,12 @@ public class ProductController {
     }
 
     @GetMapping("/edit/{id}")
-    public String showEditForm(Model model, @PathVariable("id") String id) {
+    public String showEditForm(HttpSession session, Model model, @PathVariable("id") String id) {
+
+        Account account = (Account) session.getAttribute("account");
+        if(account == null){
+            return "redirect:/login";
+        }
 
         Product product = productService.getProductById(id);
         List<Category> categories = categoryService.getAllCategories();
@@ -57,7 +70,12 @@ public class ProductController {
     }
 
     @GetMapping("/new")
-    public String showCreateForm(Model model) {
+    public String showCreateForm(HttpSession session, Model model) {
+
+        Account account = (Account) session.getAttribute("account");
+        if(account == null){
+            return "redirect:/login";
+        }
 
         Product product = new Product();
         product.setCategory(new Category()); // Avoid null
@@ -76,7 +94,12 @@ public class ProductController {
     // Bean Validation can only be used when I use Binding Object
     // Block in both head and tail of process that binding data from form to object
     // @Valid to activate validation, if invalid, result will be written to bindingResult (Automatically added into model)
-    public String saveProduct(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model, @RequestParam("mode") String formMode) {
+    public String saveProduct(HttpSession session, @Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model, @RequestParam("mode") String formMode) {
+
+        Account account = (Account) session.getAttribute("account");
+        if(account == null){
+            return "redirect:/login";
+        }
 
         List<Category> categories = categoryService.getAllCategories();
 
@@ -107,7 +130,12 @@ public class ProductController {
     }
 
     @GetMapping("/delete/{id}")
-    public String deleteProduct(@PathVariable("id") String id) {
+    public String deleteProduct(HttpSession session, @PathVariable("id") String id) {
+
+        Account account = (Account) session.getAttribute("account");
+        if(account == null){
+            return "redirect:/login";
+        }
 
         productService.deleteProductById(id);
 
