@@ -8,10 +8,26 @@
     <h1>List of products</h1>
 
     <p>
+        <form th:action="@{/products}" method="get">
+            <label for="keyword">Keyword: </label>
+            <input type="text" id="keyword" name="keyword" placeholder="Search by name" th:value="${keyword}">
+            <button type="submit">Search</button>
+        </form>
+    </p>
+
+    <p>
+        <a th:href="@{/products}">Reset</a>
+    </p>
+
+    <div th:if="${products.isEmpty()}">
+        <p style="color: red">No products found!</p>
+    </div>
+
+    <p>
         <a th:href="@{/products/new}">New product</a>
     </p>
 
-    <table>
+    <table th:if="${!products.isEmpty()}">
         <thead>
             <tr>
                 <th>ID</th>

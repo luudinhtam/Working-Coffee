@@ -24,6 +24,11 @@ public class ProductService {
         return productRepo.findAll();
     }
 
+    // Search product by name
+    public List<Product> getProductsByName(String keyword) {
+        return productRepo.searchAllByNameContainingIgnoreCase(keyword);
+    }
+
     // Save a product when create or edit
     // JPA will check if the id already exists or not -> insert or update
     public void saveProduct(Product product) {

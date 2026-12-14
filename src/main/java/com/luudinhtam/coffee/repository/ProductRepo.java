@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface ProductRepo extends JpaRepository<Product, String> {
 
+    // Derived Query Method
+    public List<Product> searchAllByNameContainingIgnoreCase(String name);
 }

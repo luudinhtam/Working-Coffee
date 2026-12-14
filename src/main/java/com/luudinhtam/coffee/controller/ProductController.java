@@ -24,10 +24,20 @@ public class ProductController {
     private CategoryService categoryService;
 
     @GetMapping("")
-    public String showList(Model model) {
+    public String showList(@RequestParam(value = "keyword", required = false, defaultValue = "") String keyword, Model model) {
 
-        List<Product> products = productService.getAllProducts();
-        model.addAttribute("products", products);
+        List<Product> products;
+
+        // Validate keyword
+        if (keyword != null && !keyword.isEmpty()) {
+            products = productService.getProductsByName(keyword);
+            model.addAttribute("products", products);
+            model.addAttribute("keyword", keyword);
+
+        } else {
+            products = productService.getAllProducts();
+            model.addAttribute("products", products);
+        }
 
         return "products";
     }

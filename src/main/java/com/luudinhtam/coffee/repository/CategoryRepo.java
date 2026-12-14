@@ -11,7 +11,4 @@ public interface CategoryRepo extends JpaRepository<Category, Long> {
     // A technique that automatically generate a method and query JUST based on the way we name the method. 
     // Derived Query Method, Query Methods
 
-    List<Category> findCategoriesByNameContainingIgnoreCase(String name);
-    
-
 }
