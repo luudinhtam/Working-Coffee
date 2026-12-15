@@ -17,7 +17,10 @@
 
             <p>
                 <label for="password">Password:</label>
-                <input type="text" id="password" name="password" th:value="${password}" required>
+                <input type="password" id="password" name="password" required>
+                <button type="button" onclick="const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password';">
+                    Show/Hide
+                </button>
             </p>
 
             <p style="color: red" th:if="${error}" th:text="${error}"></p>
