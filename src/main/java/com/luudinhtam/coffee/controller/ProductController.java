@@ -3,6 +3,8 @@ package com.luudinhtam.coffee.controller;
 import com.luudinhtam.coffee.entity.Account;
 import com.luudinhtam.coffee.entity.Category;
 import com.luudinhtam.coffee.entity.Product;
+import com.luudinhtam.coffee.security.RequireLogin;
+import com.luudinhtam.coffee.security.Role;
 import com.luudinhtam.coffee.service.CategoryService;
 import com.luudinhtam.coffee.service.ProductService;
 import jakarta.servlet.http.HttpSession;
@@ -18,6 +20,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/products")
+@RequireLogin
 public class ProductController {
 
     @Autowired
@@ -28,12 +31,6 @@ public class ProductController {
 
     @GetMapping("")
     public String showList(@RequestParam(value = "keyword", required = false, defaultValue = "") String keyword, Model model, HttpSession session) {
-
-        //
-        Account account = (Account) session.getAttribute("account");
-        if(account == null){
-            return "redirect:/login"; // Change url to /login
-        }
 
         List<Product> products;
 
@@ -52,19 +49,21 @@ public class ProductController {
     }
 
     @GetMapping("/edit/{id}")
+    @RequireLogin(role = Role.ADMIN)
     public String showEditForm(RedirectAttributes redirectAttributes, HttpSession session, Model model, @PathVariable("id") String id) {
 
         // TODO: Code is still BAD SMELLS (Robert C. Martin -> SOLID, CLEAN CODE)
         // TODO: Refactor, decompose function, optimize code
+        // DONE (15/12/2026) - Handmade Interceptor :))
 
-        Account account = (Account) session.getAttribute("account");
-        if(account == null){
-            return "redirect:/login";
-        }
-        if (account.getRole() != 1) {
-            redirectAttributes.addFlashAttribute("message", "You are not allowed to edit!");
-            return "redirect:/products";
-        }
+//        Account account = (Account) session.getAttribute("account");
+//        if(account == null){
+//            return "redirect:/login";
+//        }
+//        if (account.getRole() != 1) {
+//            redirectAttributes.addFlashAttribute("message", "You are not allowed to edit!");
+//            return "redirect:/products";
+//        }
 
         Product product = productService.getProductById(id);
         List<Category> categories = categoryService.getAllCategories();
@@ -78,17 +77,8 @@ public class ProductController {
     }
 
     @GetMapping("/new")
+    @RequireLogin(role = Role.ADMIN)
     public String showCreateForm(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
-
-        Account account = (Account) session.getAttribute("account");
-        if(account == null){
-            return "redirect:/login";
-        }
-        // TODO: use ENUM
-        if (account.getRole() != 1) { // Only admin can create a new product
-            redirectAttributes.addFlashAttribute("message", "You are not allowed to create!");
-            return "redirect:/products";
-        }
 
         Product product = new Product();
         product.setCategory(new Category()); // Avoid null
@@ -107,16 +97,8 @@ public class ProductController {
     // Bean Validation can only be used when I use Binding Object
     // Block in both head and tail of process that binding data from form to object
     // @Valid to activate validation, if invalid, result will be written to bindingResult (Automatically added into model)
+    @RequireLogin(role = Role.ADMIN)
     public String saveProduct(RedirectAttributes redirectAttributes, HttpSession session, @Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model, @RequestParam("mode") String formMode) {
-
-        Account account = (Account) session.getAttribute("account");
-        if(account == null){
-            return "redirect:/login";
-        }
-        if (account.getRole() != 1) {
-            redirectAttributes.addFlashAttribute("message", "You are not allowed to save!");
-            return "redirect:/products";
-        }
 
         List<Category> categories = categoryService.getAllCategories();
 
@@ -147,16 +129,8 @@ public class ProductController {
     }
 
     @GetMapping("/delete/{id}")
+    @RequireLogin(role = Role.ADMIN)
     public String deleteProduct(RedirectAttributes redirectAttributes, HttpSession session, @PathVariable("id") String id) {
-
-        Account account = (Account) session.getAttribute("account");
-        if(account == null){
-            return "redirect:/login";
-        }
-        if (account.getRole() != 1) {
-            redirectAttributes.addFlashAttribute("message", "You are not allowed to delete!");
-            return "redirect:/products";
-        }
 
         productService.deleteProductById(id);
 
